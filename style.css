@@ -1,12 +1,12 @@
 @font-face{font-family:Pacifico;src:url('pacifico.ttf') format('truetype');font-display:swap}
 @font-face{font-family:Comfortaa;src:url('comfortaa.ttf') format('truetype');font-weight:500;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:var(--base);color:var(--ink);min-height:100vh;display:grid;place-items:center}
+body{margin:0;background:var(--base);color:var(--ink);display:grid;justify-items:center}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff6 1px,transparent 1.5px) 0 0/83px 113px,radial-gradient(circle,#fff3 1px,transparent 2px) 10px 20px/121px 73px}
-main{width:min(480px,93vw);position:relative;padding:16px 0}
+main{width:min(480px,93vw);position:relative;padding:6px 0}
 header,.dept,button,aside{font: bold 12px 'Courier New',monospace;letter-spacing:1px}
 header{display:flex;justify-content:space-between;align-items:center}
-header{margin:0 3px 13px}
+header{margin:0 3px 7px}
 button{color:inherit;background:#ffffff20;border:1px solid currentColor;border-radius:20px;padding:8px 13px;cursor:pointer}
 article{overflow:hidden;border-radius:12px;background:#fffaf2;color:#332926;box-shadow:0 12px 32px #23201a25}
 #town{display:block;width:100%;image-rendering:pixelated}
@@ -32,3 +32,12 @@ body[data-stage="3"]{--base:#573229;--ink:#fff9f0}
 article{border:3px solid #fffaf2}
 #sound{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px}
 #sound.silent .waves,#sound:not(.silent) .slash{display:none}
+
+@media(max-height:740px){
+ section{padding-block:8px}
+ h1{margin:3px 0 8px;line-height:1.28}
+ p{margin:7px 0;line-height:1.4}
+ #foil{margin:10px 0 8px;min-height:62px}
+ aside{margin-top:8px}
+ #town{max-height:17svh;object-fit:cover;object-position:center bottom}
+}
