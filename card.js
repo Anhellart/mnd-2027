@@ -1,7 +1,7 @@
 const stage=+document.body.dataset.stage
 const [title,lines,hint,note,joke]=[
- ['Поздравляю!', ['Ты получил набор вещей, которые никто не просил. Однако не спеши радоваться.','Для продолжения тебе необходимо обнаружить объект.'],'[место]','Сотри защитный слой пальцем','Заявление на радость пока на рассмотрении.'],
- ['Квалификация повышена',['Поздравляем! Объект найден.','Ваша квалификация повышена до уровня «человек, которому можно доверить открытие консервной банки».','Для дальнейшего повышения квалификации проследуйте'],'[подсказка]','Сотри защитный слой пальцем','Допуск к шпротам действует до конца праздников.'],
+ ['Поздравляю!', ['Ты получил набор вещей, которые никто не просил. Однако не спеши радоваться.','Для продолжения тебе необходимо обнаружить объект.'],'[место]','Сотри покрытие или нажми на него','Заявление на радость пока на рассмотрении.'],
+ ['Квалификация повышена',['Поздравляем! Объект найден.','Ваша квалификация повышена до уровня «человек, которому можно доверить открытие консервной банки».','Для дальнейшего повышения квалификации проследуйте'],'[подсказка]','Сотри покрытие или нажми на него','Допуск к шпротам действует до конца праздников.'],
  ['Ошибка 31.12',['Произошла техническая ошибка.','Система обнаружила подозрительно высокий уровень ожиданий получателя.','Для устранения неполадки необходимо найти контрольный объект по адресу:'],'[место]','Приносим извинения за доставленные неудобства. Хотя, если честно, не очень.','Служба поддержки ушла за мандаринами.']
 ][stage-1]
 const $=s=>document.querySelector(s)
@@ -34,6 +34,7 @@ $('#open').addEventListener('click',event=>{
  setTimeout(()=>{
   mail.remove()
   card.hidden=false
+  updateMotion()
   if(event.detail===0)btn.focus({preventScroll:true})
  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:850)
 },{once:true})
@@ -45,23 +46,53 @@ for(let i=0;i<32000;i++){f.fillStyle=i%2?'#fff5':'#244e5022';f.fillRect(Math.ran
 f.strokeStyle='#69471999';f.setLineDash([9,7]);f.lineWidth=2;f.strokeRect(12,12,876,156)
 f.fillStyle='#243c38';f.font='bold 39px monospace';f.textAlign='center';f.fillText('✦  СТЕРЕТЬ ПОКРЫТИЕ  ✦',450,104)
 f.globalCompositeOperation='destination-out';f.setLineDash([]);f.strokeStyle='#000';f.lineWidth=98;f.lineCap='round'
-let prev,active
+const cover=$('#reveal'), result=$('#hint')
+// Estimate cleared area on a small grid without reading pixels from the canvas.
+const cells=new Uint8Array(90*18)
+let cleared=0,prev,active,rect,origin,dragged=false
 function reveal(){
- foil.remove();if(stage!==3)$('#note').textContent='Рассекречено. Съедать документ необязательно.'
+ if(!cover.isConnected)return
+ active=null
+ cover.remove()
+ result.removeAttribute('aria-hidden')
+ result.focus({preventScroll:true})
+ if(stage!==3)$('#note').textContent='Рассекречено. Съедать документ необязательно.'
+}
+function mark(x,y){
+ for(let j=Math.max(0,Math.floor(y/10)-5);j<18&&j*10<y+49;j++){
+  for(let i=Math.max(0,Math.floor(x/10)-5);i<90&&i*10<x+49;i++){
+   const k=j*90+i
+   if(!cells[k]&&(10*i+5-x)**2+(10*j+5-y)**2<49**2){
+    cells[k]=1
+    cleared++
+   }
+  }
+ }
 }
 function rub(e){
  if(active!==e.pointerId)return
- const r=foil.getBoundingClientRect(),pt=[(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*180/r.height]
- f.beginPath();f.moveTo(...(prev||pt));f.lineTo(...pt);f.stroke();prev=pt
- const pixels=f.getImageData(0,0,900,180).data
- let clear=0
- for(let i=3;i<pixels.length;i+=124)if(!pixels[i])clear++
- if(clear>1990)reveal()
+ if(Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>6)dragged=true
+ const x=(e.clientX-rect.left)*900/rect.width,y=(e.clientY-rect.top)*180/rect.height
+ const [a,b]=prev||[x,y]
+ f.beginPath();f.moveTo(a,b);f.lineTo(x,y);f.stroke()
+ const steps=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/12))
+ for(let i=1;i<=steps;i++)mark(a+(x-a)*i/steps,b+(y-b)*i/steps)
+ prev=[x,y]
+ if(cleared>cells.length*.38)reveal()
 }
-foil.onpointerdown=e=>{active=e.pointerId;foil.setPointerCapture(active);prev=null;rub(e)}
-foil.onpointermove=rub
-foil.onlostpointercapture=()=>active=null
-foil.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();reveal()}}
+cover.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ rect=cover.getBoundingClientRect()
+ origin={x:e.clientX,y:e.clientY}
+ dragged=false
+ active=e.pointerId
+ cover.setPointerCapture(active)
+ prev=null
+ rub(e)
+}
+cover.onpointermove=rub
+cover.onlostpointercapture=()=>active=null
+cover.onclick=e=>{if(!dragged||e.detail===0)reveal()}
 const c=$('#town').getContext('2d')
 function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
 const [horizon,ice,dark,trees,hills]=[
@@ -107,7 +138,25 @@ function draw(t){
  c.putImageData(back,0,0)
  for(let [x,y,v] of flakes)box(x+Math.sin(t/1200+y)*2,(y+t*v/110)%82,1,1,snow)
  if(stage===3&&t%4000>3800)c.putImageData(back,6,0,0,35,240,4)
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(draw)
 }
-draw(0)
-
+const motion=$('#motion'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let frame,paused=false
+function animate(t){
+ draw(t)
+ frame=requestAnimationFrame(animate)
+}
+function updateMotion(){
+ cancelAnimationFrame(frame)
+ const stopped=paused||reduced.matches
+ motion.hidden=reduced.matches
+ motion.textContent=paused?'▶':'Ⅱ'
+ motion.title=paused?'Возобновить анимацию':'Остановить анимацию'
+ motion.setAttribute('aria-label',motion.title)
+ document.body.classList.toggle('still',stopped)
+ if(card.hidden||document.hidden)return
+ if(stopped)draw(0)
+ else animate(performance.now())
+}
+motion.onclick=()=>{paused=!paused;updateMotion()}
+reduced.addEventListener('change',updateMotion)
+document.addEventListener('visibilitychange',updateMotion)

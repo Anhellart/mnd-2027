@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#573229">
+<link rel="preload" href="pacifico.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="comfortaa.ttf" as="font" type="font/ttf" crossorigin>
 <title>Министерство новогодних дел</title>
-<link rel="stylesheet" href="style.css?v=mail1">
+<link rel="stylesheet" href="style.css?v=ux1">
 <body data-stage="3">
 <div id="mail">
 <div class="dept">Министерство новогодних дел</div>
@@ -20,7 +23,8 @@
 <small>Открытка со звуком</small>
 </div>
 <main hidden>
-<header><span>✳ &nbsp; МНД &nbsp; / &nbsp; 2027</span><button id="sound" aria-label="Включить звук" class="silent">
+<header><span><span aria-hidden="true">✳</span> &nbsp; МНД &nbsp; / &nbsp; 2027</span><button id="motion" aria-label="Остановить анимацию" title="Остановить анимацию">Ⅱ</button>
+<button id="sound" aria-label="Включить звук" class="silent">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 <g class="waves">
 <path d="M2 9Q2 8 3 8H7L13 3V21L7 16H3Q2 16 2 15Z"/>
@@ -35,16 +39,18 @@
 <canvas id="town" width="240" height="82" aria-hidden="true"></canvas>
 <section>
 <div class="dept">Министерство новогодних дел</div>
-<div class="rule">✦</div>
+<div aria-hidden="true" class="rule">✦</div>
 <h1></h1>
 <div id="letter"></div>
-<div id="foil"><strong></strong><canvas id="scratch" width="900" height="180" tabindex="0" role="button" aria-label="Стереть защитный слой. С клавиатуры нажмите Enter"></canvas></div>
-<p id="note"></p>
-
+<div id="foil">
+<strong id="hint" aria-hidden="true" tabindex="-1"></strong>
+<button id="reveal" aria-label="Стереть покрытие и открыть подсказку"><canvas id="scratch" width="900" height="180" aria-hidden="true"></canvas></button>
+</div>
+<p id="note" aria-live="polite"></p>
 </section>
 </article>
 <aside></aside>
 </main>
 <audio loop src="winter.mp3" preload="auto"></audio>
-<script src="card.js?v=mail1"></script>
+<script src="card.js?v=ux1"></script>
 </body></html>
