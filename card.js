@@ -87,22 +87,13 @@ svg.setAttribute('viewBox','28 0 1198 489')
 {
  const colors=['#ff50bd','#ff403d','#ffc624','#65f74a','#39cfff','#ff8bef','#ff4343','#ffcf25']
  const peaks=[0,125,236,362,496,556,712,810,944,1060,1164,1254]
- let wire='M0 0'
- for(let i=1;i<peaks.length;i++){
-  const start=peaks[i-1],width=peaks[i]-start
-  for(let dx=0;dx<width;dx+=5){
-   const u=dx/width
-   wire+='H'+(start+dx)+'V'+(3*Math.round(28*u*(1-u)))
-  }
- }
- let strand='<path d="'+wire+'H1254" fill="none" stroke="#262126" stroke-width="5"/>'
+ let strand=''
  lamps.forEach(([x,y],i)=>{
   const j=peaks.findIndex(v=>v>x),left=peaks[j-1],right=peaks[j]
   const u=(x-left)/(right-left),top=3*Math.round(28*u*(1-u))
   y=Math.max(y,top+10)
   const color=colors[i%colors.length]
-  strand+='<path stroke="#262126" stroke-width="5" d="M'+x+' '+top+'V'+y+'"/>'+
-   '<g transform="translate('+x+' '+y+')" style="animation-delay:-'+i*.73+'s;color:'+color+'">'+
+  strand+='<g transform="translate('+x+' '+y+')" style="animation-delay:-'+i*.73+'s;animation-duration:'+(1.15+(i%5)*.19)+'s;color:'+color+'">'+
    '<circle r="19" fill="currentColor" style="filter:blur(10px)"/>'+
    '<rect x="-10" y="-10" width="20" height="20" rx="6" fill="currentColor"/>'+
    '<rect x="-6" y="-6" width="12" height="12" rx="3" fill="#ffffec"/></g>'
