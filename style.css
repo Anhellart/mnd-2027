@@ -1,17 +1,17 @@
 @font-face{font-family:Pacifico;src:url('pacifico.ttf') format('truetype');font-display:swap}
 @font-face{font-family:Comfortaa;src:url('comfortaa.ttf') format('truetype');font-weight:500;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:var(--base);color:var(--ink);display:grid;justify-items:center}
+body{font:500 16px Comfortaa,sans-serif;margin:0;background:var(--base);color:var(--ink);display:grid;justify-items:center}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff6 1px,transparent 1.5px) 0 0/83px 113px,radial-gradient(circle,#fff3 1px,transparent 2px) 10px 20px/121px 73px}
 main{width:min(480px,93vw);position:relative;padding:20px 0 6px}
-header,.dept,button,aside{font: bold 12px 'Courier New',monospace;letter-spacing:1px}
+header,.dept,button,aside{font: 500 12px Comfortaa,sans-serif;letter-spacing:1px}
 header{display:flex;justify-content:space-between;align-items:center}
 header{margin:0 3px 7px}
 button{color:inherit;background:#ffffff20;border:1px solid currentColor;border-radius:20px;padding:8px 13px;cursor:pointer}
 article{overflow:hidden;border-radius:12px;background:#fffaf2;color:#332926;box-shadow:0 12px 32px #23201a25}
 #town{display:block;width:100%;image-rendering:pixelated}
 section{padding:18px 7% 16px;text-align:center;}
-.dept{text-transform:uppercase;font-size:clamp(10px,2.7vw,12px)}
+.dept{text-transform:uppercase;letter-spacing:.6px;font-size:clamp(10px,2.7vw,12px)}
 .rule{display:flex;align-items:center;gap:12px;color:#ab3139;margin:4px 0}
 .rule:before,.rule:after{content:'';flex:1;border-top:3px double #ab313988}
 h1{font: 400 clamp(27px,8.2vw,38px)/1.15 Pacifico,cursive;color:#af202b;margin:7px 0 26px;text-wrap:balance}
@@ -20,7 +20,7 @@ p{font:500 clamp(15px,4.2vw,17px)/1.48 Comfortaa,sans-serif;text-align:left;marg
 #scratch{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
 #note{font:500 14px/1.5 Comfortaa,sans-serif;text-align:center;color:#614643}
 
-aside{text-align:center;margin:17px auto 0;color:var(--ink);font-weight:bold;letter-spacing:0;line-height:1.45}
+aside{text-align:center;margin:17px auto 0;color:var(--ink);font-weight:500;letter-spacing:0;line-height:1.45}
 
 [data-stage="3"] h1{animation:error 4s infinite}
 @keyframes error{91%,95%{transform:none;text-shadow:none}92%,94%{transform:translateX(2px);text-shadow:-3px 0 #36c4b5,3px 0 #ff826c}}
@@ -47,7 +47,7 @@ article{border:3px solid #fffaf2}
 #open{position:relative;width:min(82vw,390px);aspect-ratio:1.55;border:none;border-radius:7px;padding:0;background:#cda778;box-shadow:0 20px 32px #37170430,0 4px 6px #37170424;perspective:900px;isolation:isolate;touch-action:manipulation}
 #open:focus-visible{outline:3px solid currentColor;outline-offset:8px}
 #open span{position:absolute;display:block}
-.letterhead{inset:5% 4%;background:#fffaf1;border:3px double #c49a58;border-radius:4px;color:#97312a;padding-top:7%;font:bold 14px monospace}
+.letterhead{inset:5% 4%;background:#fffaf1;border:3px double #c49a58;border-radius:4px;color:#97312a;padding-top:7%;font:500 14px Comfortaa,sans-serif}
 .pocket,.lid{inset:0;border-radius:7px}
 .pocket{background:linear-gradient(90deg,#f6dfbd,#fff3d8);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
 .pocket:before,.pocket:after,.lid:before,.lid:after{content:"";position:absolute;inset:0;border-radius:inherit}

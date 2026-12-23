@@ -54,7 +54,17 @@ let g=f.createLinearGradient(0,180,750,0)
 f.fillStyle=g;f.fillRect(0,0,900,180)
 for(let i=0;i<32000;i++){f.fillStyle=i%2?'#fff5':'#244e5022';f.fillRect(Math.random()*900,Math.random()*180,2,2)}
 f.strokeStyle='#69471999';f.setLineDash([9,7]);f.lineWidth=2;f.strokeRect(12,12,876,156)
-f.fillStyle='#243c38';f.font='bold 39px monospace';f.textAlign='center';f.fillText('✦  СТЕРЕТЬ ПОКРЫТИЕ  ✦',450,104)
+// Canvas text must be drawn after the Cyrillic font has loaded.
+document.fonts.load('500 39px Comfortaa','СТЕРЕТЬ ПОКРЫТИЕ').catch(()=>{}).then(()=>{
+ if(!foil.isConnected||cleared)return
+ f.save()
+ f.globalCompositeOperation='source-over'
+ f.fillStyle='#243c38'
+ f.font='500 39px Comfortaa, sans-serif'
+ f.textAlign='center'
+ f.fillText('✦  СТЕРЕТЬ ПОКРЫТИЕ  ✦',450,104)
+ f.restore()
+})
 f.globalCompositeOperation='destination-out';f.setLineDash([]);f.strokeStyle='#000';f.lineWidth=98;f.lineCap='round'
 const cover=$('#reveal'), result=$('#hint')
 // Estimate cleared area on a small grid without reading pixels from the canvas.
