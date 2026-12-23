@@ -1,7 +1,7 @@
 const stage=+document.body.dataset.stage
 const [title,lines,hint,note,joke]=[
- ['Поздравляю!', ['Ты получил набор вещей, которые никто не просил. Однако не спеши радоваться.','Для продолжения тебе необходимо обнаружить объект.'],'[место]','Сотри покрытие или нажми на него','Заявление на радость пока на рассмотрении.'],
- ['Квалификация повышена',['Поздравляем! Объект найден.','Ваша квалификация повышена до уровня «человек, которому можно доверить открытие консервной банки».','Для дальнейшего повышения квалификации проследуйте'],'[подсказка]','Сотри покрытие или нажми на него','Допуск к шпротам действует до конца праздников.'],
+ ['Поздравляю!', ['Ты получил набор вещей, которые никто не просил. Однако не спеши радоваться.','Для продолжения тебе необходимо обнаружить объект.'],'[место]','Сотри покрытие пальцем или мышью','Заявление на радость пока на рассмотрении.'],
+ ['Квалификация повышена',['Поздравляем! Объект найден.','Ваша квалификация повышена до уровня «человек, которому можно доверить открытие консервной банки».','Для дальнейшего повышения квалификации проследуйте'],'[подсказка]','Сотри покрытие пальцем или мышью','Допуск к шпротам действует до конца праздников.'],
  ['Ошибка 31.12',['Произошла техническая ошибка.','Система обнаружила подозрительно высокий уровень ожиданий получателя.','Для устранения неполадки необходимо найти контрольный объект по адресу:'],'[место]','Приносим извинения за доставленные неудобства. Хотя, если честно, не очень.','Служба поддержки ушла за мандаринами.']
 ][stage-1]
 const $=s=>document.querySelector(s)
@@ -148,9 +148,13 @@ function mark(x,y){
 }
 function rub(e){
  if(active!==e.pointerId)return
- if(Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>6)dragged=true
+ if(!dragged&&Math.hypot(e.clientX-origin.x,e.clientY-origin.y)<6)return
+ dragged=true
  const x=(e.clientX-rect.left)*900/rect.width,y=(e.clientY-rect.top)*180/rect.height
- const [a,b]=prev||[x,y]
+ erase(x,y)
+}
+function erase(x,y){
+ const [a,b]=prev
  f.beginPath();f.moveTo(a,b);f.lineTo(x,y);f.stroke()
  const steps=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/12))
  for(let i=1;i<=steps;i++)mark(a+(x-a)*i/steps,b+(y-b)*i/steps)
@@ -164,12 +168,20 @@ cover.onpointerdown=e=>{
  dragged=false
  active=e.pointerId
  cover.setPointerCapture(active)
- prev=null
- rub(e)
+ prev=[(origin.x-rect.left)*900/rect.width,(origin.y-rect.top)*180/rect.height]
 }
 cover.onpointermove=rub
 cover.onlostpointercapture=()=>active=null
-cover.onclick=e=>{if(!dragged||e.detail===0)reveal()}
+let keyX
+cover.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key)||active!=null)return
+ e.preventDefault()
+ const delta=e.key==='ArrowRight'?60:-60
+ keyX??=delta>0?0:900
+ prev=[keyX,90]
+ keyX=Math.max(0,Math.min(900,keyX+delta))
+ erase(keyX,90)
+}
 const c=$('#town').getContext('2d')
 const flakes=Array.from({length:105},()=>[Math.random()*240,Math.random()*82,Math.random()+.4])
 function draw(t){
