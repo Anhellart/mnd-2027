@@ -6,8 +6,17 @@ const [title,lines,hint,note,joke]=[
 ][stage-1]
 const $=s=>document.querySelector(s)
 $('h1').textContent=title
-for(const line of lines){const p=document.createElement('p');p.textContent=line;$('#letter').append(p)}
-$('strong').textContent=hint
+for(const line of lines){
+ const p=document.createElement('p')
+ const quote=stage===2&&line.match(/«[^»]+»/)
+ if(quote){
+  const bold=document.createElement('strong')
+  bold.textContent=quote[0]
+  p.append(line.slice(0,quote.index),bold,line.slice(quote.index+quote[0].length))
+ }else p.textContent=line
+ $('#letter').append(p)
+}
+$('#hint').textContent=hint
 $('#note').textContent=note
 if(joke)$('aside').textContent=joke
 const music=$('audio'),btn=$('#sound')
@@ -99,9 +108,10 @@ ready.then(()=>{
  for(const x of [450-offset,450+offset])snowflake(f,x,90,22,'#243c38')
  f.restore()
 })
-f.globalCompositeOperation='destination-out';f.setLineDash([]);f.strokeStyle='#000';f.lineWidth=98;f.lineCap='round'
+f.globalCompositeOperation='destination-out';f.setLineDash([]);f.strokeStyle='#000';f.lineWidth=60;f.lineCap='round'
 const cover=$('#reveal'), result=$('#hint')
 // Estimate cleared area on a small grid without reading pixels from the canvas.
+const radius=f.lineWidth/2
 const cells=new Uint8Array(90*18)
 let cleared=0,prev,active,rect,origin,dragged=false
 function reveal(){
@@ -113,10 +123,10 @@ function reveal(){
  if(stage!==3)$('#note').textContent='Рассекречено. Съедать документ необязательно.'
 }
 function mark(x,y){
- for(let j=Math.max(0,Math.floor(y/10)-5);j<18&&j*10<y+49;j++){
-  for(let i=Math.max(0,Math.floor(x/10)-5);i<90&&i*10<x+49;i++){
+ for(let j=Math.max(0,Math.floor(y/10)-5);j<18&&j*10<y+radius;j++){
+  for(let i=Math.max(0,Math.floor(x/10)-5);i<90&&i*10<x+radius;i++){
    const k=j*90+i
-   if(!cells[k]&&(10*i+5-x)**2+(10*j+5-y)**2<49**2){
+   if(!cells[k]&&(10*i+5-x)**2+(10*j+5-y)**2<radius**2){
     cells[k]=1
     cleared++
    }
@@ -136,7 +146,7 @@ function erase(x,y){
  const steps=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/12))
  for(let i=1;i<=steps;i++)mark(a+(x-a)*i/steps,b+(y-b)*i/steps)
  prev=[x,y]
- if(cleared>cells.length*.38)reveal()
+ if(cleared>cells.length*.75)reveal()
 }
 cover.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return
@@ -149,15 +159,16 @@ cover.onpointerdown=e=>{
 }
 cover.onpointermove=rub
 cover.onlostpointercapture=()=>active=null
-let keyX
+let keyX,keyY=90
 cover.onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight'].includes(e.key)||active!=null)return
  e.preventDefault()
  const delta=e.key==='ArrowRight'?60:-60
  keyX??=delta>0?0:900
- prev=[keyX,90]
+ prev=[keyX,keyY]
  keyX=Math.max(0,Math.min(900,keyX+delta))
- erase(keyX,90)
+ erase(keyX,keyY)
+ if(keyX===0||keyX===900){keyY=(keyY+60)%180;keyX=undefined}
 }
 const c=$('#town').getContext('2d')
 const flakes=Array.from({length:105},()=>[Math.random()*240,Math.random()*82,Math.random()+.4])
