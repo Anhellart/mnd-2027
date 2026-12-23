@@ -22,6 +22,16 @@ function startMusic(){
  music.play().catch(syncSound)
 }
 for(const event of ['playing','volumechange','pause','error'])music.addEventListener(event,syncSound)
+let resumeMusic=false
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  resumeMusic=!music.paused&&!music.muted
+  music.pause()
+ }else if(resumeMusic){
+  resumeMusic=false
+  startMusic()
+ }
+})
 btn.onclick=()=>{
  music.muted=music.paused?false:!music.muted
  if(music.paused)startMusic()
