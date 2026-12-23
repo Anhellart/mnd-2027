@@ -41,3 +41,35 @@ article{border:3px solid #fffaf2}
  aside{margin-top:8px}
  #town{max-height:17svh;object-fit:cover;object-position:center bottom}
 }
+
+#mail{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 0;position:relative;font:500 16px Comfortaa,sans-serif}
+.recipient{font:400 clamp(34px,10vw,50px)/1.5 Pacifico,cursive;margin:8px 0 34px}
+#open{position:relative;width:min(82vw,390px);aspect-ratio:1.55;border:none;border-radius:7px;padding:0;background:#cda778;box-shadow:0 20px 32px #37170430,0 4px 6px #37170424;perspective:900px;isolation:isolate;touch-action:manipulation}
+#open:focus-visible{outline:3px solid currentColor;outline-offset:8px}
+#open span{position:absolute;display:block}
+.letterhead{inset:5% 4%;background:#fffaf1;border:3px double #c49a58;border-radius:4px;color:#97312a;padding-top:7%;font:bold 14px monospace}
+.pocket,.lid{inset:0;border-radius:7px}
+.pocket{background:linear-gradient(90deg,#f6dfbd,#fff3d8);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.pocket:before,.pocket:after,.lid:before,.lid:after{content:"";position:absolute;inset:0;border-radius:inherit}
+.pocket:before{background:linear-gradient(#dab381 48%,#ffedce 50%,#fff5de);clip-path:polygon(0 100%,50% 41%,100% 100%)}
+.pocket:after{top:94%;background:repeating-linear-gradient(120deg,#ad302e 0 12px,#fff8eb 12px 24px,#316363 24px 36px,#fff8eb 36px 48px)}
+.lid{transform-origin:top;filter:drop-shadow(0 3px 2px #67371f40)}
+.lid:before,.lid:after{clip-path:polygon(0 0,100% 0,53% 56%,50% 57%,47% 56%);background:#d7ad71}
+.lid:after{bottom:1%;background:linear-gradient(#fff9ea,#ffedce 58%)}
+.wax{width:21%;aspect-ratio:1;left:39.5%;top:38%;border-radius:49% 53% 46% 52%;background:linear-gradient(145deg,#de423c,#96151e 65%,#c93030);box-shadow:inset 2px 3px 4px #ff8275,0 3px #781621,0 6px 6px #59240e55;color:#ffe1a0;transition:transform .2s}
+.wax svg{width:82%;margin:9%;border:2px solid #77161d;border-radius:50%;box-shadow:0 1px 1px #ff9a71,inset 0 2px 2px #70131b}
+#open:hover .wax{transform:scale(1.06)}
+.invite{margin:34px 0 9px}
+#mail small{font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+ .opening .wax{animation:unseal .22s forwards}
+ .opening .lid{animation:unfold .44s .12s forwards}
+ .opening .letterhead{animation:lift .38s .45s forwards}
+ .opening{animation:fade .23s .62s forwards}
+ main:not([hidden]){animation:arrive .36s ease-out}
+}
+@keyframes unseal{to{opacity:0;transform:scale(1.35) rotate(-18deg)}}
+@keyframes unfold{49%{z-index:1}50%,100%{z-index:-1}to{transform:rotateX(180deg)}}
+@keyframes lift{to{transform:translateY(-42%)}}
+@keyframes fade{to{opacity:0}}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}

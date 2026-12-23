@@ -27,12 +27,16 @@ btn.onclick=()=>{
  if(music.paused)startMusic()
  syncSound()
 }
-for(const event of ['pointerdown','pointerup','touchend','click','keydown']){
- document.addEventListener(event,e=>{
-  if(!btn.contains(e.target)&&music.paused&&!music.muted)startMusic()
- },{passive:true})
-}
-startMusic()
+const mail=$('#mail'), card=$('main')
+$('#open').addEventListener('click',event=>{
+ startMusic()
+ mail.classList.add('opening')
+ setTimeout(()=>{
+  mail.remove()
+  card.hidden=false
+  if(event.detail===0)btn.focus({preventScroll:true})
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:850)
+},{once:true})
 const foil=$('#scratch'),f=foil.getContext('2d')
 let g=f.createLinearGradient(0,180,750,0)
 ;['#afbbb9','#ffffff','#ccd8d5','#ffffff','#abbab9'].forEach((v,i)=>g.addColorStop(i/4,v))
