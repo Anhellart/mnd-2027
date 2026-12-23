@@ -81,16 +81,21 @@ for(const x of [51,135,219])snowflake(ornament,x,33,x===135?32:22,'#af202b')
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
 svg.setAttribute('class','lights')
 svg.setAttribute('aria-hidden','true')
-const [height,lamps]=[
- [390,[[26,22],[74,36],[118,28],[152,17],[193,29],[233,18],[485,36],[534,26],[582,32],[619,39],[655,30],[704,24],[751,39],[810,32],[866,16],[920,28],[964,35],[1026,24],[1064,37],[1136,26],[1184,37],[1237,24]]],
- [441,[[32,34],[69,43],[109,28],[162,32],[206,42],[249,28],[286,30],[337,38],[380,32],[426,23],[591,17],[787,35],[831,38],[872,26],[924,36],[964,42],[1014,28],[1054,22],[1095,36],[1136,44],[1184,33],[1235,31]]],
- [420,[[26,28],[69,38],[112,23],[151,18],[199,32],[245,21],[288,23],[337,37],[375,23],[432,37],[485,34],[531,20],[585,21],[633,36],[683,26],[731,18],[787,36],[836,32],[885,21],[932,29],[986,36],[1034,23],[1081,30],[1145,20],[1190,33],[1232,24]]]
-][stage-1]
-svg.setAttribute('viewBox','0 0 1254 '+height)
 svg.setAttribute('preserveAspectRatio','none')
-// Continue the cable between the antlers and just above the hat.
-const cable=stage===2 ? '<path d="M511 5 H523 V8 H539 V10 H555 V12 H575 V13 H619 V12 H644 V10 H664 V8 H682 V6 H700 V5 H714 M591 13v5" fill="none" stroke="#1b342a" stroke-width="4"/><circle cx="591" cy="18" r="7" fill="#ffbf35"/><circle cx="591" cy="18" r="4" fill="white"/>' : ''
-svg.innerHTML=cable+lamps.map(([x,y],i)=>'<g style="animation-delay:-'+i*.73+'s"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff9cd" opacity=".54" style="filter:blur(6px)"/></g>').join('')
+if(stage===3){
+ svg.setAttribute('viewBox','28 0 1198 419')
+ const lamps=[[26,28],[69,38],[112,23],[151,18],[199,32],[245,21],[288,23],[337,37],[375,23],[432,37],[485,34],[531,20],[585,21],[633,36],[683,26],[731,18],[787,36],[836,32],[885,21],[932,29],[986,36],[1034,23],[1081,30],[1145,20],[1190,33],[1232,24]]
+ svg.innerHTML=lamps.map(([x,y],i)=>'<g style="animation-delay:-'+i*.73+'s"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff9cd" opacity=".54" style="filter:blur(6px)"/></g>').join('')
+}else{
+ svg.setAttribute('viewBox','0 0 360 147')
+ let strand='<path d="M0 0 Q60 22 120 0 Q180 22 240 0 Q300 22 360 0" fill="none" stroke="#203737" stroke-width="1.5"/>'
+ for(let i=0;i<18;i++){
+  const u=(i%6+.5)/6, x=10+i*20, y=44*u*(1-u)
+  const color=['#ff4141','#ff85e9','#ffca24','#64ff5d','#03c6ff'][i%5]
+  strand+='<g transform="translate('+x+' '+y+')" style="animation-delay:-'+i*.73+'s;color:'+color+'"><path stroke="#203737" stroke-width="2" d="M0 0v3"/><circle cy="5" r="3.3" fill="currentColor" style="filter:drop-shadow(0 0 3px currentColor)"/><circle cy="5" r="1.6" fill="white"/></g>'
+ }
+ svg.innerHTML=strand
+}
 $('.village').append(svg)
 
 const foil=$('#scratch'),f=foil.getContext('2d')
@@ -168,7 +173,7 @@ function draw(t){
  c.fillStyle='#fffc'
  for(let [x,y,v] of flakes)c.fillRect(Math.round(x+Math.sin(t/1200+y)*2),Math.round((y+t*v/110)%82),1,1)
  const img=$('.village img')
- if(stage===3&&t%4000>3800&&img.naturalWidth)c.drawImage(img,0,1013,1254,20,6,35,240,4)
+ if(stage===3&&t%4000>3800&&img.naturalWidth)c.drawImage(img,28,1013,1198,20,6,35,240,4)
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let frame
