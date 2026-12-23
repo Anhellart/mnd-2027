@@ -15,16 +15,11 @@ section{padding:0 7% 16px;text-align:center;}
 .rule{display:flex;align-items:center;justify-content:center;height:18px;margin:0 0 24px}
  .rule canvas{width:90px;height:22px}
 .village{aspect-ratio:2.45;position:relative;overflow:hidden}
-.village img{position:absolute;left:50%;transform:translateX(-50%);top:0;width:auto;height:200.8%}
-[data-stage="2"] .village img{top:-100.8%}
-[data-stage="3"] .village img{height:100%;width:100%;object-fit:cover}
-.village::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 83%,#fffaf244 90%,#fffaf2 100%)}
-.lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media(prefers-reduced-motion:no-preference){
- .lights g{animation:glow 2.8s ease-in-out infinite alternate}
-}
-@keyframes glow{from{opacity:.32}to{opacity:1}}
-h1{font: 400 clamp(27px,8.2vw,38px)/1.15 Pacifico,cursive;color:#af202b;margin:22px 0 26px;text-wrap:balance}
+.village img{position:absolute;top:12.35%;width:100%;height:auto;left:0}
+body{--accent:#267a7e}
+body[data-stage="2"]{--accent:#317954}
+body[data-stage="3"]{--accent:#70493e}
+h1{font: 400 clamp(27px,8.2vw,38px)/1.15 Pacifico,cursive;color:var(--accent);margin:22px 0 26px;text-wrap:balance}
 p{font:500 clamp(15px,4.2vw,17px)/1.48 Comfortaa,sans-serif;text-align:center;margin:10px 0}
 #foil{position:relative;display:grid;place-items:center;background:#f5e6bf;border-radius:7px;margin:28px 0 12px;min-height:72px;padding:12px;overflow:hidden;font:500 18px Comfortaa,sans-serif}
 #scratch{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -40,7 +35,7 @@ body{--base:#86cdd0;--ink:#143e42}
 body[data-stage="2"]{--base:#85cba6;--ink:#123e2d}
 body[data-stage="3"]{--base:#573229;--ink:#fff9f0}
 article{border:3px solid #fffaf2}
-#sound{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px}
+#sound{background:rgba(255,255,255,.12);border:none;font-weight:700;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px}
 #sound.silent .waves,#sound:not(.silent) .slash{display:none}
 
 @media(max-height:790px){

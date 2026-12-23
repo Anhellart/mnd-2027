@@ -76,31 +76,7 @@ function snowflake(ctx,x,y,r,color){
  ctx.restore()
 }
 const ornament=$('.rule canvas').getContext('2d')
-for(const x of [51,135,219])snowflake(ornament,x,33,x===135?32:22,'#af202b')
-
-const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
-svg.setAttribute('class','lights')
-svg.setAttribute('aria-hidden','true')
-svg.setAttribute('preserveAspectRatio','none')
-const lamps=[[26,28],[69,38],[112,23],[151,18],[199,32],[245,21],[288,23],[337,37],[375,23],[432,37],[485,34],[531,20],[585,21],[633,36],[683,26],[731,18],[787,36],[836,32],[885,21],[932,29],[986,36],[1034,23],[1081,30],[1145,20],[1190,33],[1232,24]]
-svg.setAttribute('viewBox','28 0 1198 489')
-{
- const colors=['#ff50bd','#ff403d','#ffc624','#65f74a','#39cfff','#ff8bef','#ff4343','#ffcf25']
- const peaks=[0,125,236,362,496,556,712,810,944,1060,1164,1254]
- let strand=''
- lamps.forEach(([x,y],i)=>{
-  const j=peaks.findIndex(v=>v>x),left=peaks[j-1],right=peaks[j]
-  const u=(x-left)/(right-left),top=3*Math.round(28*u*(1-u))
-  y=Math.max(y,top+10)
-  const color=colors[i%colors.length]
-  strand+='<g transform="translate('+x+' '+y+')" style="animation-delay:-'+i*.73+'s;animation-duration:'+(1.15+(i%5)*.19)+'s;color:'+color+'">'+
-   '<circle r="19" fill="currentColor" style="filter:blur(10px)"/>'+
-   '<rect x="-10" y="-10" width="20" height="20" rx="6" fill="currentColor"/>'+
-   '<rect x="-6" y="-6" width="12" height="12" rx="3" fill="#ffffec"/></g>'
- })
- svg.innerHTML=strand
-}
-$('.village').append(svg)
+for(const x of [51,135,219])snowflake(ornament,x,33,x===135?32:22,getComputedStyle($('h1')).color)
 
 const foil=$('#scratch'),f=foil.getContext('2d')
 let g=f.createLinearGradient(0,180,750,0)
@@ -189,7 +165,7 @@ function draw(t){
  c.fillStyle='#fffc'
  for(let [x,y,v] of flakes)c.fillRect(Math.round(x+Math.sin(t/1200+y)*2),Math.round((y+t*v/110)%82),1,1)
  const img=$('.village img')
- if(stage===3&&t%4000>3800&&img.naturalWidth)c.drawImage(img,0,342,1962,39,6,35,240,4)
+ if(stage===3&&t%4000>3800&&img.naturalWidth)c.drawImage(img,0,164,1254,26,6,35,240,4)
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let frame
