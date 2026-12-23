@@ -3,7 +3,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--base);color:var(--ink);display:grid;justify-items:center}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff6 1px,transparent 1.5px) 0 0/83px 113px,radial-gradient(circle,#fff3 1px,transparent 2px) 10px 20px/121px 73px}
-main{width:min(480px,93vw);position:relative;padding:6px 0}
+main{width:min(480px,93vw);position:relative;padding:20px 0 6px}
 header,.dept,button,aside{font: bold 12px 'Courier New',monospace;letter-spacing:1px}
 header{display:flex;justify-content:space-between;align-items:center}
 header{margin:0 3px 7px}
