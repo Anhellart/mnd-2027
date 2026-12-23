@@ -28,8 +28,5 @@ body{--base:#86cdd0;--ink:#143e42}
 body[data-stage="2"]{--base:#85cba6;--ink:#123e2d}
 body[data-stage="3"]{--base:#573229;--ink:#fff9f0}
 article{border:3px solid #fffaf2}
-article:before,article:after{
- content:"";display:block;height:32px;
- background:var(--base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='32' viewBox='0 0 24 16' shape-rendering='crispEdges'%3E%3Cpath stroke='%23fffaf2' fill='none' d='M0 1.5h24M0 14.5h24M6.5 3v10M2 7.5h9M4 4.5h5M4 10.5h5M3 5.5h7M3 9.5h7M16 7.5h5M17 6.5h3M17 8.5h3M18.5 5v5M13 4.5h1M13 10.5h1M23 4.5h1M23 10.5h1'/%3E%3C/svg%3E") center repeat-x;
-}
-section{padding-bottom:10px}
+#sound{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:var(--base)}
+#sound.silent .waves,#sound:not(.silent) .slash{display:none}

@@ -1,10 +1,15 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Министерство новогодних дел</title>
-<link rel="stylesheet" href="style.css?v=knit">
+<link rel="stylesheet" href="style.css?v=sound1">
 <body data-stage="3">
 <main>
-<header><span>✳ &nbsp; МНД &nbsp; / &nbsp; 2027</span><button id="sound">♫ Музыка</button></header>
+<header><span>✳ &nbsp; МНД &nbsp; / &nbsp; 2027</span><button id="sound" aria-label="Включить звук" class="silent">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="currentColor" stroke="none" d="M2 9h4l6-5v16l-6-5H2z"/>
+<path class="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14"/>
+<g class="slash"><path d="M4 3L21 20" stroke="var(--base)" stroke-width="5"/><path d="M3 4L20 21"/></g>
+</svg></button></header>
 <article>
 <canvas id="town" width="240" height="82" aria-hidden="true"></canvas>
 <section>
@@ -19,6 +24,6 @@
 </article>
 <aside></aside>
 </main>
-<audio loop src="winter.mp3" preload="none"></audio>
-<script src="card.js?v=knit"></script>
+<audio autoplay loop src="winter.mp3" preload="auto"></audio>
+<script src="card.js?v=sound1"></script>
 </body></html>

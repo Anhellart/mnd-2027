@@ -12,13 +12,27 @@ $('#note').textContent=note
 $('aside').textContent=joke
 const music=$('audio'),btn=$('#sound')
 music.volume=.36
-let chosen=false
-async function toggle(){
- chosen=true
- if(music.paused){try{await music.play();btn.textContent='Ⅱ Пауза'}catch{btn.textContent='♫ Повторить'}}
- else{music.pause();btn.textContent='♫ Музыка'}
+function syncSound(){
+ const silent=music.paused||music.muted
+ btn.classList.toggle('silent',silent)
+ btn.title=silent?'Включить звук':'Выключить звук'
+ btn.setAttribute('aria-label',btn.title)
 }
-btn.onclick=toggle
+function startMusic(){
+ music.play().catch(syncSound)
+}
+for(const event of ['playing','volumechange','pause','error'])music.addEventListener(event,syncSound)
+btn.onclick=()=>{
+ music.muted=music.paused?false:!music.muted
+ if(music.paused)startMusic()
+ syncSound()
+}
+for(const event of ['pointerdown','pointerup','touchend','click','keydown']){
+ document.addEventListener(event,e=>{
+  if(!btn.contains(e.target)&&music.paused&&!music.muted)startMusic()
+ },{passive:true})
+}
+startMusic()
 const foil=$('#scratch'),f=foil.getContext('2d')
 let g=f.createLinearGradient(0,180,750,0)
 ;['#afbbb9','#ffffff','#ccd8d5','#ffffff','#abbab9'].forEach((v,i)=>g.addColorStop(i/4,v))
@@ -29,7 +43,6 @@ f.fillStyle='#243c38';f.font='bold 39px monospace';f.textAlign='center';f.fillTe
 f.globalCompositeOperation='destination-out';f.setLineDash([]);f.strokeStyle='#000';f.lineWidth=98;f.lineCap='round'
 let prev,active
 function reveal(){
- if(!chosen)toggle()
  foil.remove();if(stage!==3)$('#note').textContent='Рассекречено. Съедать документ необязательно.'
 }
 function rub(e){
@@ -41,7 +54,7 @@ function rub(e){
  for(let i=3;i<pixels.length;i+=124)if(!pixels[i])clear++
  if(clear>1990)reveal()
 }
-foil.onpointerdown=e=>{if(!chosen)toggle();active=e.pointerId;foil.setPointerCapture(active);prev=null;rub(e)}
+foil.onpointerdown=e=>{active=e.pointerId;foil.setPointerCapture(active);prev=null;rub(e)}
 foil.onpointermove=rub
 foil.onlostpointercapture=()=>active=null
 foil.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();reveal()}}
