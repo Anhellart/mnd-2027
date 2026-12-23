@@ -82,18 +82,34 @@ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
 svg.setAttribute('class','lights')
 svg.setAttribute('aria-hidden','true')
 svg.setAttribute('preserveAspectRatio','none')
+const lamps=[[26,28],[69,38],[112,23],[151,18],[199,32],[245,21],[288,23],[337,37],[375,23],[432,37],[485,34],[531,20],[585,21],[633,36],[683,26],[731,18],[787,36],[836,32],[885,21],[932,29],[986,36],[1034,23],[1081,30],[1145,20],[1190,33],[1232,24]]
+svg.setAttribute('viewBox','28 0 1198 '+(stage===3?419:489))
 if(stage===3){
- svg.setAttribute('viewBox','28 0 1198 419')
- const lamps=[[26,28],[69,38],[112,23],[151,18],[199,32],[245,21],[288,23],[337,37],[375,23],[432,37],[485,34],[531,20],[585,21],[633,36],[683,26],[731,18],[787,36],[836,32],[885,21],[932,29],[986,36],[1034,23],[1081,30],[1145,20],[1190,33],[1232,24]]
  svg.innerHTML=lamps.map(([x,y],i)=>'<g style="animation-delay:-'+i*.73+'s"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff9cd" opacity=".54" style="filter:blur(6px)"/></g>').join('')
 }else{
- svg.setAttribute('viewBox','0 0 360 147')
- let strand='<path d="M0 0 Q60 22 120 0 Q180 22 240 0 Q300 22 360 0" fill="none" stroke="#203737" stroke-width="1.5"/>'
- for(let i=0;i<18;i++){
-  const u=(i%6+.5)/6, x=10+i*20, y=44*u*(1-u)
-  const color=['#ff4141','#ff85e9','#ffca24','#64ff5d','#03c6ff'][i%5]
-  strand+='<g transform="translate('+x+' '+y+')" style="animation-delay:-'+i*.73+'s;color:'+color+'"><path stroke="#203737" stroke-width="2" d="M0 0v3"/><circle cy="5" r="3.3" fill="currentColor" style="filter:drop-shadow(0 0 3px currentColor)"/><circle cy="5" r="1.6" fill="white"/></g>'
+ // Match the third scene's light positions and pixel-art cable.
+ const colors=['#ff50bd','#ff403d','#ffc624','#65f74a','#39cfff','#ff8bef','#ff4343','#ffcf25']
+ const peaks=[0,125,236,362,496,556,712,810,944,1060,1164,1254]
+ let wire='M0 0'
+ for(let i=1;i<peaks.length;i++){
+  const start=peaks[i-1],width=peaks[i]-start
+  for(let dx=0;dx<width;dx+=5){
+   const u=dx/width
+   wire+='H'+(start+dx)+'V'+(3*Math.round(28*u*(1-u)))
+  }
  }
+ let strand='<path d="'+wire+'H1254" fill="none" stroke="#262126" stroke-width="5"/>'
+ lamps.forEach(([x,y],i)=>{
+  const j=peaks.findIndex(v=>v>x),left=peaks[j-1],right=peaks[j]
+  const u=(x-left)/(right-left),top=3*Math.round(28*u*(1-u))
+  y=Math.max(y,top+10)
+  const color=colors[i%colors.length]
+  strand+='<path stroke="#262126" stroke-width="5" d="M'+x+' '+top+'V'+y+'"/>'+
+   '<g transform="translate('+x+' '+y+')" style="animation-delay:-'+i*.73+'s;color:'+color+'">'+
+   '<circle r="19" fill="currentColor" style="filter:blur(10px)"/>'+
+   '<rect x="-10" y="-10" width="20" height="20" rx="6" fill="currentColor"/>'+
+   '<rect x="-6" y="-6" width="12" height="12" rx="3" fill="#ffffec"/></g>'
+ })
  svg.innerHTML=strand
 }
 $('.village').append(svg)
