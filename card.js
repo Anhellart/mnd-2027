@@ -43,7 +43,7 @@ const fontsReady=document.fonts ? Promise.allSettled([
  document.fonts.load('400 38px Pacifico','Лично в руки'),
  document.fonts.load('500 16px Comfortaa','Министерство')
 ]) : Promise.resolve()
-const ready=Promise.race([fontsReady,new Promise(resolve=>setTimeout(resolve,4000))])
+const ready=Promise.race([Promise.allSettled([fontsReady,$(".village img").decode()]),new Promise(resolve=>setTimeout(resolve,4000))])
 ready.then(()=>{
  $('#loader').remove()
  mail.hidden=false
@@ -81,19 +81,16 @@ for(const x of [51,135,219])snowflake(ornament,x,33,x===135?32:22,'#af202b')
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
 svg.setAttribute('class','lights')
 svg.setAttribute('aria-hidden','true')
-svg.setAttribute('viewBox','0 0 360 110')
+const [height,lamps]=[
+ [390,[[26,22],[74,36],[118,28],[152,17],[193,29],[233,18],[485,36],[534,26],[582,32],[619,39],[655,30],[704,24],[751,39],[810,32],[866,16],[920,28],[964,35],[1026,24],[1064,37],[1136,26],[1184,37],[1237,24]]],
+ [441,[[32,34],[69,43],[109,28],[162,32],[206,42],[249,28],[286,30],[337,38],[380,32],[426,23],[591,17],[787,35],[831,38],[872,26],[924,36],[964,42],[1014,28],[1054,22],[1095,36],[1136,44],[1184,33],[1235,31]]],
+ [420,[[26,28],[69,38],[112,23],[151,18],[199,32],[245,21],[288,23],[337,37],[375,23],[432,37],[485,34],[531,20],[585,21],[633,36],[683,26],[731,18],[787,36],[836,32],[885,21],[932,29],[986,36],[1034,23],[1081,30],[1145,20],[1190,33],[1232,24]]]
+][stage-1]
+svg.setAttribute('viewBox','0 0 1254 '+height)
 svg.setAttribute('preserveAspectRatio','none')
-let bulbs=''
-for(let i=0;i<14;i++){
- const u=(i%7+.5)/7
- const x=27+153*(Math.floor(i/7)+u),y=76*u*(1-u)-2
- const color=['#ffbe28','#ff4747','#20e1cf','#ff9623'][i%4]
- bulbs+='<path d="M'+x+' '+y+'v5" stroke="#183d30" stroke-width="2.5"/>'+
- '<g style="animation-delay:-'+i*.73+'s;color:'+color+'">'+
- '<rect x="'+(x-3.5)+'" y="'+(y+4)+'" width="7" height="9" rx="2.8" fill="currentColor" style="filter:drop-shadow(0 0 4px currentColor)"/>'+
- '<circle cx="'+x+'" cy="'+(y+8.5)+'" r="1.7" fill="#fffde1"/></g>'
-}
-svg.innerHTML='<path d="M27 -2 Q103.5 36 180 -2 Q256.5 36 333 -2" fill="none" stroke="#193c32" stroke-width="1.5"/>'+bulbs
+// Continue the cable between the antlers and just above the hat.
+const cable=stage===2 ? '<path d="M511 5 H523 V8 H539 V10 H555 V12 H575 V13 H619 V12 H644 V10 H664 V8 H682 V6 H700 V5 H714 M591 13v5" fill="none" stroke="#1b342a" stroke-width="4"/><circle cx="591" cy="18" r="7" fill="#ffbf35"/><circle cx="591" cy="18" r="4" fill="white"/>' : ''
+svg.innerHTML=cable+lamps.map(([x,y],i)=>'<g style="animation-delay:-'+i*.73+'s"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff9cd" opacity=".54" style="filter:blur(6px)"/></g>').join('')
 $('.village').append(svg)
 
 const foil=$('#scratch'),f=foil.getContext('2d')
@@ -165,50 +162,13 @@ cover.onpointermove=rub
 cover.onlostpointercapture=()=>active=null
 cover.onclick=e=>{if(!dragged||e.detail===0)reveal()}
 const c=$('#town').getContext('2d')
-function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
-const [horizon,ice,dark,trees,hills]=[
- ['#ace2df','#c7ebe9','#154c50','#30786b','#60acb3'],
- ['#bbe8c2','#d4efda','#204b39','#418657','#69b088'],
- ['#ac6651','#ead4c7','#342828','#37544a','#82443b']
-][stage-1]
-const snow='#fffaf1',gold='#ffd26c'
-let sky=c.createLinearGradient(0,0,0,75)
-sky.addColorStop(0,getComputedStyle(document.body).getPropertyValue('--base').trim());sky.addColorStop(1,horizon)
-box(0,0,240,82,sky)
-for(let y=-13;y<=13;y++){let d=Math.round(Math.sqrt(175-y*y));box(168-d,22+y,2*d,1,snow)}
-for(let x=0;x<240;x++){
- let h=Math.round(36+7*Math.sin(x/17)+4*Math.cos(x/10))
- box(x,h,1,50,hills);box(x,h,1,2,ice)
-}
-function pine(x,y,h,lit=false){
- box(x-1,y-h,3,h,dark)
- for(let j=0;j<3;j++){
- let top=y-h+j*h*.2
- for(let i=0;i<h*.39;i++){
- let w=Math.floor(i*(.43+j*.09))
- box(x-w,top+i,2*w+1,1,i<h*.13?snow:i<h*.2?ice:j===2?dark:trees)
- if(lit&&i%5===3)box(x+(i%2?w:-w),top+i,2,2,i%2?gold:'#fa6644')
- }}
- if(lit){box(x-3,y-h,7,1,gold);box(x,y-h-3,1,7,gold)}
-}
-for(let x=0;x<240;x+=7)pine(x,62,12+Math.random()*19)
-box(0,61,240,21,ice)
-function house(x,y,w){
- box(x-w,y-w,2*w,w,'#903e30');box(x-w,y-w,2*w,4,'#592733')
- box(x+w-7,y-w*2+3,5,14,'#932e27');box(x+w-8,y-w*2+2,7,2,snow)
- for(let i=0;i<w+4;i++){box(x-i,y-2*w+i,2*i+1,5,dark);box(x-i,y-2*w+i,2*i+1,3,snow)}
- for(let a of [-.65,.45]){let u=x+a*w;box(u-1,y-w+5,7,9,dark);box(u,y-w+6,5,7,gold);box(u+2,y-w+6,1,7,'#ad5936');box(u,y-w+9,5,1,'#ad5936')}
- box(x-3,y-10,6,10,dark);box(x+1,y-5,1,1,gold)
-}
-house(64,65,14);house(179,67,16);house(108,70,23)
-for(let x=0;x<240;x++)box(x,69+3*Math.sin(x/23),1,18,snow)
-for(let [x,h] of [[6,72],[28,50],[47,34],[145,55],[203,43],[229,69]])pine(x,78,h,x===145||x===28)
-const back=c.getImageData(0,0,240,82)
 const flakes=Array.from({length:105},()=>[Math.random()*240,Math.random()*82,Math.random()+.4])
 function draw(t){
- c.putImageData(back,0,0)
- for(let [x,y,v] of flakes)box(x+Math.sin(t/1200+y)*2,(y+t*v/110)%82,1,1,snow)
- if(stage===3&&t%4000>3800)c.putImageData(back,6,0,0,35,240,4)
+ c.clearRect(0,0,240,82)
+ c.fillStyle='#fffc'
+ for(let [x,y,v] of flakes)c.fillRect(Math.round(x+Math.sin(t/1200+y)*2),Math.round((y+t*v/110)%82),1,1)
+ const img=$('.village img')
+ if(stage===3&&t%4000>3800&&img.naturalWidth)c.drawImage(img,0,1013,1254,20,6,35,240,4)
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let frame
