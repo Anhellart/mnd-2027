@@ -48,6 +48,44 @@ $('#open').addEventListener('click',event=>{
   if(event.detail===0)btn.focus({preventScroll:true})
  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:850)
 },{once:true})
+function snowflake(ctx,x,y,r,color){
+ ctx.save()
+ ctx.translate(x,y)
+ ctx.scale(r/10,r/10)
+ ctx.strokeStyle=color
+ ctx.lineWidth=1.35
+ ctx.lineCap='round'
+ ctx.setLineDash([])
+ ctx.beginPath()
+ for(let i=0;i<6;i++){
+  ctx.moveTo(0,0);ctx.lineTo(0,-9)
+  ctx.moveTo(-2.6,-7.7);ctx.lineTo(0,-5);ctx.lineTo(2.6,-7.7)
+  ctx.rotate(Math.PI/3)
+ }
+ ctx.stroke()
+ ctx.restore()
+}
+const ornament=$('.rule canvas').getContext('2d')
+for(const x of [51,135,219])snowflake(ornament,x,33,x===135?32:22,'#af202b')
+
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+svg.setAttribute('class','lights')
+svg.setAttribute('aria-hidden','true')
+svg.setAttribute('viewBox','0 0 360 110')
+svg.setAttribute('preserveAspectRatio','none')
+let bulbs=''
+for(let i=0;i<14;i++){
+ const u=(i%7+.5)/7
+ const x=27+153*(Math.floor(i/7)+u),y=76*u*(1-u)-2
+ const color=['#ffbe28','#ff4747','#20e1cf','#ff9623'][i%4]
+ bulbs+='<path d="M'+x+' '+y+'v5" stroke="#183d30" stroke-width="2.5"/>'+
+ '<g style="animation-delay:-'+i*.73+'s;color:'+color+'">'+
+ '<rect x="'+(x-3.5)+'" y="'+(y+4)+'" width="7" height="9" rx="2.8" fill="currentColor" style="filter:drop-shadow(0 0 4px currentColor)"/>'+
+ '<circle cx="'+x+'" cy="'+(y+8.5)+'" r="1.7" fill="#fffde1"/></g>'
+}
+svg.innerHTML='<path d="M27 -2 Q103.5 36 180 -2 Q256.5 36 333 -2" fill="none" stroke="#193c32" stroke-width="1.5"/>'+bulbs
+$('.village').append(svg)
+
 const foil=$('#scratch'),f=foil.getContext('2d')
 let g=f.createLinearGradient(0,180,750,0)
 ;['#afbbb9','#ffffff','#ccd8d5','#ffffff','#abbab9'].forEach((v,i)=>g.addColorStop(i/4,v))
@@ -62,7 +100,10 @@ document.fonts.load('500 39px Comfortaa','СТЕРЕТЬ ПОКРЫТИЕ').catc
  f.fillStyle='#243c38'
  f.font='500 39px Comfortaa, sans-serif'
  f.textAlign='center'
- f.fillText('✦  СТЕРЕТЬ ПОКРЫТИЕ  ✦',450,104)
+ const label='СТЕРЕТЬ ПОКРЫТИЕ'
+ f.fillText(label,450,104)
+ const offset=f.measureText(label).width/2+43
+ for(const x of [450-offset,450+offset])snowflake(f,x,90,22,'#243c38')
  f.restore()
 })
 f.globalCompositeOperation='destination-out';f.setLineDash([]);f.strokeStyle='#000';f.lineWidth=98;f.lineCap='round'

@@ -12,8 +12,14 @@ article{overflow:hidden;border-radius:12px;background:#fffaf2;color:#332926;box-
 #town{display:block;width:100%;image-rendering:pixelated}
 section{padding:18px 7% 16px;text-align:center;}
 .dept{text-transform:uppercase;letter-spacing:.6px;font-size:clamp(10px,2.7vw,12px)}
-.rule{display:flex;align-items:center;gap:12px;color:#ab3139;margin:4px 0}
-.rule:before,.rule:after{content:'';flex:1;border-top:3px double #ab313988}
+.rule{display:flex;align-items:center;justify-content:center;height:18px;margin:4px 0}
+ .rule canvas{width:90px;height:22px}
+.village{position:relative}
+.lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .lights g{animation:glow 2.8s ease-in-out infinite alternate}
+}
+@keyframes glow{from{opacity:.62}to{opacity:1}}
 h1{font: 400 clamp(27px,8.2vw,38px)/1.15 Pacifico,cursive;color:#af202b;margin:7px 0 26px;text-wrap:balance}
 p{font:500 clamp(15px,4.2vw,17px)/1.48 Comfortaa,sans-serif;text-align:left;margin:10px 0}
 #foil{position:relative;display:grid;place-items:center;background:#f5e6bf;border-radius:7px;margin:28px 0 12px;min-height:72px;padding:12px;overflow:hidden;font:500 18px Comfortaa,sans-serif}
