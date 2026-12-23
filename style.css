@@ -67,7 +67,7 @@ article{border:3px solid #fffaf2}
 .wax svg{width:82%;margin:9%;border:2px solid #77161d;border-radius:50%;box-shadow:0 1px 1px #ff9a71,inset 0 2px 2px #70131b}
 #open:hover .wax{transform:scale(1.06)}
 .invite{margin:34px 0 9px}
-#mail small{font-size:12px}
+#mail .dept,#mail small{opacity:.5}
 @media(prefers-reduced-motion:no-preference){
  .opening .wax{animation:unseal .22s forwards}
  .opening .lid{animation:unfold .44s .12s forwards}
