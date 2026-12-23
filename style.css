@@ -17,8 +17,7 @@ section{padding:0 7% 16px;text-align:center;}
 .village{aspect-ratio:2.45;position:relative;overflow:hidden}
 .village img{position:absolute;left:50%;transform:translateX(-50%);top:0;width:auto;height:200.8%}
 [data-stage="2"] .village img{top:-100.8%}
-[data-stage="3"] .village{aspect-ratio:2.86}
-[data-stage="3"] .village img{height:299.3%;top:-199.3%}
+[data-stage="3"] .village img{height:100%;width:100%;object-fit:cover}
 .village::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 83%,#fffaf244 90%,#fffaf2 100%)}
 .lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){

@@ -83,11 +83,8 @@ svg.setAttribute('class','lights')
 svg.setAttribute('aria-hidden','true')
 svg.setAttribute('preserveAspectRatio','none')
 const lamps=[[26,28],[69,38],[112,23],[151,18],[199,32],[245,21],[288,23],[337,37],[375,23],[432,37],[485,34],[531,20],[585,21],[633,36],[683,26],[731,18],[787,36],[836,32],[885,21],[932,29],[986,36],[1034,23],[1081,30],[1145,20],[1190,33],[1232,24]]
-svg.setAttribute('viewBox','28 0 1198 '+(stage===3?419:489))
-if(stage===3){
- svg.innerHTML=lamps.map(([x,y],i)=>'<g style="animation-delay:-'+i*.73+'s"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff9cd" opacity=".54" style="filter:blur(6px)"/></g>').join('')
-}else{
- // Match the third scene's light positions and pixel-art cable.
+svg.setAttribute('viewBox','28 0 1198 489')
+{
  const colors=['#ff50bd','#ff403d','#ffc624','#65f74a','#39cfff','#ff8bef','#ff4343','#ffcf25']
  const peaks=[0,125,236,362,496,556,712,810,944,1060,1164,1254]
  let wire='M0 0'
@@ -189,7 +186,7 @@ function draw(t){
  c.fillStyle='#fffc'
  for(let [x,y,v] of flakes)c.fillRect(Math.round(x+Math.sin(t/1200+y)*2),Math.round((y+t*v/110)%82),1,1)
  const img=$('.village img')
- if(stage===3&&t%4000>3800&&img.naturalWidth)c.drawImage(img,28,1013,1198,20,6,35,240,4)
+ if(stage===3&&t%4000>3800&&img.naturalWidth)c.drawImage(img,0,342,1962,39,6,35,240,4)
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let frame
