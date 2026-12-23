@@ -149,24 +149,17 @@ function draw(t){
  for(let [x,y,v] of flakes)box(x+Math.sin(t/1200+y)*2,(y+t*v/110)%82,1,1,snow)
  if(stage===3&&t%4000>3800)c.putImageData(back,6,0,0,35,240,4)
 }
-const motion=$('#motion'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let frame,paused=false
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let frame
 function animate(t){
  draw(t)
  frame=requestAnimationFrame(animate)
 }
 function updateMotion(){
  cancelAnimationFrame(frame)
- const stopped=paused||reduced.matches
- motion.hidden=reduced.matches
- motion.textContent=paused?'▶':'Ⅱ'
- motion.title=paused?'Возобновить анимацию':'Остановить анимацию'
- motion.setAttribute('aria-label',motion.title)
- document.body.classList.toggle('still',stopped)
  if(card.hidden||document.hidden)return
- if(stopped)draw(0)
+ if(reduced.matches)draw(0)
  else animate(performance.now())
 }
-motion.onclick=()=>{paused=!paused;updateMotion()}
 reduced.addEventListener('change',updateMotion)
 document.addEventListener('visibilitychange',updateMotion)
