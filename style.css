@@ -116,3 +116,10 @@ button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:350px){
  header>span{font-size:11px;letter-spacing:0}
 }
+
+#mail[hidden]{display:none}
+#loader{position:fixed;inset:0;display:grid;place-items:center}
+@media(prefers-reduced-motion:no-preference){
+ #loader svg{animation:loading 2.4s linear infinite}
+}
+@keyframes loading{to{transform:rotate(360deg)}}

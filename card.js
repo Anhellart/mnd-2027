@@ -38,6 +38,16 @@ btn.onclick=()=>{
  syncSound()
 }
 const mail=$('#mail'), card=$('main')
+// Wait for both Cyrillic faces, with a fallback for slow or failed requests.
+const fontsReady=document.fonts ? Promise.allSettled([
+ document.fonts.load('400 38px Pacifico','Лично в руки'),
+ document.fonts.load('500 16px Comfortaa','Министерство')
+]) : Promise.resolve()
+const ready=Promise.race([fontsReady,new Promise(resolve=>setTimeout(resolve,4000))])
+ready.then(()=>{
+ $('#loader').remove()
+ mail.hidden=false
+})
 $('#open').addEventListener('click',event=>{
  startMusic()
  mail.classList.add('opening')
@@ -93,7 +103,7 @@ f.fillStyle=g;f.fillRect(0,0,900,180)
 for(let i=0;i<32000;i++){f.fillStyle=i%2?'#fff5':'#244e5022';f.fillRect(Math.random()*900,Math.random()*180,2,2)}
 f.strokeStyle='#69471999';f.setLineDash([9,7]);f.lineWidth=2;f.strokeRect(12,12,876,156)
 // Canvas text must be drawn after the Cyrillic font has loaded.
-document.fonts.load('500 39px Comfortaa','СТЕРЕТЬ ПОКРЫТИЕ').catch(()=>{}).then(()=>{
+ready.then(()=>{
  if(!foil.isConnected||cleared)return
  f.save()
  f.globalCompositeOperation='source-over'

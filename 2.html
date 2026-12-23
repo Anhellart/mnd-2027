@@ -4,9 +4,15 @@
 <link rel="preload" href="pacifico.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="comfortaa.ttf" as="font" type="font/ttf" crossorigin>
 <title>Министерство новогодних дел</title>
-<link rel="stylesheet" href="style.css?v=space3">
+<link rel="stylesheet" href="style.css?v=load1">
 <body data-stage="2">
-<div id="mail">
+<div id="loader" role="status" aria-label="Загружаем открытку">
+<svg width="54" height="54" viewBox="-25 -25 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+<path id="ice" d="M0 0V-21M-6-16L0-10 6-16"/>
+<use href="#ice" transform="rotate(60)"/><use href="#ice" transform="rotate(120)"/><use href="#ice" transform="rotate(180)"/><use href="#ice" transform="rotate(240)"/><use href="#ice" transform="rotate(300)"/>
+</svg>
+</div>
+<div id="mail" hidden>
 <div class="dept">Министерство новогодних дел</div>
 <div class="recipient">Лично в руки</div>
 <button id="open" aria-label="Открыть конверт и включить музыку">
@@ -52,5 +58,5 @@
 <aside></aside>
 </main>
 <audio loop src="winter.mp3" preload="auto"></audio>
-<script src="card.js?v=lights1"></script>
+<script src="card.js?v=load1"></script>
 </body></html>
