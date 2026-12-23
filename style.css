@@ -124,6 +124,7 @@ h1,.recipient{font:400 clamp(16px,5vw,22px)/1.45 PressStart,monospace;letter-spa
 .recipient{font-size:clamp(18px,5.6vw,24px)}
 header,.dept,button,aside,#mail small,.letterhead{font:500 19px/1.2 Handjet,sans-serif;letter-spacing:.3px}
 #letter p,#note,.invite,#hint{font:500 24px/1.22 Handjet,sans-serif;text-wrap:pretty}
-#note{font-size:21px}
+#letter p{font-size:21px}
+#note{font-size:18px}
 #sound{font-size:19px;font-weight:600}
 .rule{margin-bottom:18px}
