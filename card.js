@@ -40,8 +40,8 @@ btn.onclick=()=>{
 const mail=$('#mail'), card=$('main')
 // Wait for both Cyrillic faces, with a fallback for slow or failed requests.
 const fontsReady=document.fonts ? Promise.allSettled([
- document.fonts.load('400 38px Pacifico','Лично в руки'),
- document.fonts.load('500 16px Comfortaa','Министерство')
+ document.fonts.load('400 38px PressStart','Лично в руки'),
+ document.fonts.load('500 16px Handjet','Министерство')
 ]) : Promise.resolve()
 const ready=Promise.race([Promise.allSettled([fontsReady,$(".village img").decode()]),new Promise(resolve=>setTimeout(resolve,4000))])
 ready.then(()=>{
@@ -91,7 +91,7 @@ ready.then(()=>{
  f.save()
  f.globalCompositeOperation='source-over'
  f.fillStyle='#243c38'
- f.font='500 39px Comfortaa, sans-serif'
+ f.font='500 55px Handjet, sans-serif'
  f.textAlign='center'
  const label='СТЕРЕТЬ ПОКРЫТИЕ'
  f.fillText(label,450,104)
