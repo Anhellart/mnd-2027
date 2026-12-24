@@ -23,7 +23,7 @@ h1{font: 400 clamp(27px,8.2vw,38px)/1.15 PressStart,cursive;color:var(--accent);
 p{font:500 clamp(15px,4.2vw,17px)/1.48 Handjet,sans-serif;text-align:center;margin:10px 0}
 #foil{position:relative;display:grid;place-items:center;background:#f5e6bf;border-radius:7px;margin:28px 0 12px;min-height:72px;padding:12px;overflow:hidden;font:500 18px Handjet,sans-serif}
 #scratch{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
-#note{font:500 14px/1.5 Handjet,sans-serif;text-align:center;color:rgb(128,104,101);opacity:.5}
+#note{font:500 14px/1.5 Handjet,sans-serif;text-align:center;color:rgb(128,104,101);opacity:.6}
 
 aside{text-align:center;margin:17px auto 0;color:var(--ink);font-weight:500;letter-spacing:0;line-height:1.45}
 
@@ -67,7 +67,7 @@ article{border:3px solid #fffaf2}
 .wax svg{width:82%;margin:9%;border:2px solid #77161d;border-radius:50%;box-shadow:0 1px 1px #ff9a71,inset 0 2px 2px #70131b}
 #open:hover .wax{transform:scale(1.06)}
 .invite{margin:34px 0 9px}
-#mail .dept,#mail small{opacity:.5}
+#mail .dept,#mail small{opacity:.6}
 @media(prefers-reduced-motion:no-preference){
  .opening .wax{animation:unseal .22s forwards}
  .opening .lid{animation:unfold .44s .12s forwards}
